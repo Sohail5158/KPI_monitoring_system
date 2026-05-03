@@ -1,0 +1,40 @@
+kpis:
+  - name: revenue
+    type: column
+    column: revenue
+
+  - name: conversion_rate
+    type: formula
+    formula: orders / visitors
+
+  - name: avg_order_value
+    type: formula
+    formula: revenue / orders
+
+  - name: failed_transaction_rate
+    type: formula
+    formula: failed_transactions / orders
+
+thresholds:
+  conversion_rate:
+    min: 0.05
+  failed_transaction_rate:
+    max: 0.10
+  revenue:
+    min: 5000
+
+anomaly:
+  zscore_threshold: 2.5
+  lookback_days: 30
+
+notifiers:
+  email:
+    enabled: true
+    to: "demo@example.com"
+  slack:
+    enabled: true
+    channel: "#alerts-demo"
+
+scheduler:
+  enabled: true
+  interval_minutes: 2

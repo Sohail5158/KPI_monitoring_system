@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# Database (generated at runtime)
+*.db
+*.sqlite
+
+# Mac junk
+.DS_Store
+__MACOSX/
+
+# IDE
+.vscode/
+.idea/
